@@ -12,20 +12,20 @@ export function InfoPage({ active, icon, eyebrow, title, intro, lastUpdated, sec
       <div className="absolute inset-0 ambient-bg pointer-events-none" aria-hidden="true"></div>
 
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 glass-card border-b border-outline-variant/60 shadow-soft">
-        <div className="w-full px-4 sm:px-6 md:px-12 h-16 flex md:grid md:grid-cols-[1fr_auto_1fr] items-center justify-between md:justify-items-stretch gap-2 sm:gap-4">
-          <a href="/" aria-label="Being Us – home" className="flex items-center gap-1.5 min-w-0">
-            <span className="material-symbols-outlined text-primary text-2xl fill-1 shrink-0">play_circle</span>
-            <span className="font-display-lg text-lg sm:text-xl font-bold tracking-tight text-on-background truncate">Being Us.</span>
+      <header className="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest border-b border-outline-variant">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <a href="/" aria-label="Being Us – home" className="flex items-center gap-2 min-w-0">
+            <span className="material-symbols-outlined text-primary text-[20px] fill-1 shrink-0">play_circle</span>
+            <span className="text-base font-semibold tracking-tight text-on-background truncate">Being Us</span>
           </a>
 
-          <nav aria-label="Information pages" className="hidden md:block justify-self-center">
-            <ul className="flex items-center gap-8 font-label-lg">
+          <nav aria-label="Information pages" className="hidden md:block">
+            <ul className="flex items-center gap-6 text-sm font-medium">
               {INFO_PAGES.map((p) => (
                 <li key={p.href}>
                   <a href={p.href}
                     aria-current={p.href === active ? 'page' : undefined}
-                    className={`relative capitalize py-1 transition-colors after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary after:transition-transform after:duration-300 after:ease-expo ${p.href === active ? 'text-primary after:scale-x-100' : 'text-on-surface-variant hover:text-primary after:scale-x-0'}`}>
+                    className={`py-1 transition-colors duration-150 ${p.href === active ? 'text-on-background' : 'text-on-surface-muted hover:text-on-surface-variant'}`}>
                     {p.label}
                   </a>
                 </li>
@@ -33,26 +33,26 @@ export function InfoPage({ active, icon, eyebrow, title, intro, lastUpdated, sec
             </ul>
           </nav>
 
-          <div className="flex items-center justify-self-end shrink-0 min-w-0">
-            <a href="/" className="btn btn-secondary px-4 py-2 text-sm">
-              <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+          <div className="flex items-center shrink-0 min-w-0">
+            <a href="/" className="btn btn-secondary h-9 px-3.5 text-sm">
+              <span className="material-symbols-outlined text-[16px]">arrow_back</span>
               <span className="hidden sm:inline">Back to Home</span>
             </a>
           </div>
         </div>
       </header>
 
-      <main id="main-content" className="pt-24 sm:pt-28 pb-20 px-5 sm:px-8 md:px-16 max-w-5xl mx-auto relative z-10">
+      <main id="main-content" className="pt-28 pb-20 px-4 sm:px-6 max-w-5xl mx-auto relative z-10">
         {/* Hero */}
-        <section className="mb-12 sm:mb-16 text-center animate-fade-in-up">
-          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-error-container text-on-error-container font-label-sm mb-5 text-xs sm:text-sm">
+        <section className="mb-12 sm:mb-16 text-left">
+          <div className="inline-flex items-center gap-1.5 text-on-surface-muted text-xs font-medium mb-3">
             <span className="material-symbols-outlined text-[16px]">{icon}</span>
             {eyebrow}
           </div>
-          <h1 className="font-display-lg text-4xl sm:text-5xl md:text-6xl leading-[1.1] mb-4 text-on-background text-balance">{title}</h1>
-          <p className="font-body-lg text-on-surface-variant max-w-2xl mx-auto text-sm sm:text-base md:text-lg leading-relaxed">{intro}</p>
+          <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] leading-[1.08] mb-4 text-on-background text-balance">{title}</h1>
+          <p className="text-on-surface-variant max-w-2xl text-sm sm:text-base leading-relaxed">{intro}</p>
           {lastUpdated && (
-            <p className="font-label-sm text-on-surface-variant mt-5 text-xs uppercase tracking-widest">Last updated · {lastUpdated}</p>
+            <p className="font-mono text-on-surface-muted mt-4 text-xs">Last updated · {lastUpdated}</p>
           )}
         </section>
 
@@ -60,8 +60,8 @@ export function InfoPage({ active, icon, eyebrow, title, intro, lastUpdated, sec
         {sections && sections.length > 0 && (
           <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
             <nav aria-label="On this page" className="hidden lg:block lg:w-60 shrink-0">
-              <div className="sticky top-24 flex flex-col gap-1 border border-outline-variant rounded-2xl bg-surface-container-lowest p-4 shadow-soft">
-                <span className="font-label-sm text-on-surface-variant uppercase tracking-widest mb-2">On this page</span>
+              <div className="sticky top-24 flex flex-col gap-1 border border-outline-variant rounded-xl bg-surface-container-lowest p-4">
+                <span className="text-xs font-medium text-on-surface-muted mb-2">On this page</span>
                 {sections.map((s) => (
                   <a key={s.id} href={`#${s.id}`}
                     className="font-body-md text-sm text-on-surface-variant hover:text-primary py-1.5 rounded-lg hover:bg-surface-container transition-colors">

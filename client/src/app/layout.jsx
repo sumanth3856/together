@@ -1,13 +1,23 @@
 import '../styles/index.css';
-import { Oswald, Playfair_Display, Chivo } from 'next/font/google';
+import { Instrument_Sans, JetBrains_Mono } from 'next/font/google';
 
-const oswald = Oswald({ subsets: ['latin'], weight: ['200', '300', '400', '500', '600', '700'], display: 'swap', variable: '--font-oswald' });
-const playfairDisplay = Playfair_Display({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800', '900'], style: ['normal', 'italic'], display: 'swap', variable: '--font-playfair-display' });
-const chivo = Chivo({ subsets: ['latin'], weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'], style: ['normal', 'italic'], display: 'swap', variable: '--font-chivo' });
+const instrumentSans = Instrument_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  display: 'swap',
+  variable: '--font-sans',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  display: 'swap',
+  variable: '--font-mono',
+});
 
 export const metadata = {
   title: 'Being Us | Watch Together',
-  description: 'A premium YouTube co-watching experience. Watch videos in perfect sync with friends, anywhere in the world.',
+  description: 'Synchronized YouTube co-watching rooms with host playback controls, a shared queue, and real-time chat.',
 };
 
 export default function RootLayout({ children }) {
@@ -15,7 +25,7 @@ export default function RootLayout({ children }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="theme-color" content="#0a0c12" />
+        <meta name="theme-color" content="#141415" />
         <meta name="color-scheme" content="dark light" />
         <link rel="manifest" href="/manifest.json" />
         <link rel="apple-touch-icon" href="/icon-192x192.png" />
@@ -43,7 +53,7 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body className={`antialiased ${oswald.variable} ${playfairDisplay.variable} ${chivo.variable}`} suppressHydrationWarning>
+      <body className={`antialiased ${instrumentSans.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
         {children}
       </body>
     </html>

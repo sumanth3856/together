@@ -8,70 +8,70 @@ module.exports = {
   darkMode: "class",
   theme: {
     extend: {
-      "colors": {
-        // Deep cinematic dark palette
-        "background": "var(--bg-base, #0c0d14)",
-        "surface": "var(--surface-base, #12151e)",
-        "surface-container": "var(--surface-container, #181c28)",
-        "surface-container-low": "var(--surface-container-low, #141722)",
-        "surface-container-high": "var(--surface-container-high, #212636)",
-        "surface-container-highest": "var(--surface-container-highest, #2c3246)",
-        "surface-container-lowest": "var(--surface-container-lowest, #0e1017)",
-        "surface-variant": "var(--surface-variant, #242938)",
-        "surface-bright": "var(--surface-bright, #2e3448)",
-        "surface-dim": "var(--surface-dim, #0a0b10)",
-        "surface-tint": "#f04438",
+      colors: {
+        // Graphite screening-room neutral ramp
+        "background": "var(--bg-base, #141415)",
+        "surface": "var(--surface-base, #19191b)",
+        "surface-container": "var(--surface-container, #19191b)",
+        "surface-container-low": "var(--surface-container-low, #141415)",
+        "surface-container-high": "var(--surface-container-high, #232325)",
+        "surface-container-highest": "var(--surface-container-highest, #2c2c2f)",
+        "surface-container-lowest": "var(--surface-container-lowest, #0f0f10)",
+        "surface-variant": "var(--surface-variant, #232325)",
+        "surface-bright": "var(--surface-bright, #2c2c2f)",
+        "surface-dim": "var(--surface-dim, #0f0f10)",
+        "surface-tint": "#e53935",
 
-        // Text & Contrast hierarchy
-        "on-background": "var(--text-primary, #f5f6fa)",
-        "on-surface": "var(--text-primary, #f5f6fa)",
-        "on-surface-variant": "var(--text-secondary, #9da4b8)",
-        "on-surface-muted": "var(--text-muted, #646d82)",
+        // Text hierarchy (3 roles)
+        "on-background": "var(--text-primary, #ededed)",
+        "on-surface": "var(--text-primary, #ededed)",
+        "on-surface-variant": "var(--text-secondary, #a1a1a6)",
+        "on-surface-muted": "var(--text-muted, #85858b)",
 
-        // Primary Accent (Cinema Crimson / Coral)
+        // Primary Accent (Cinema Red)
         "primary": "var(--primary-accent, #e53935)",
-        "primary-hover": "#f0504c",
-        "primary-container": "var(--primary-container, rgba(229, 57, 53, 0.15))",
+        "primary-hover": "#d32f2f",
+        "primary-container": "var(--primary-container, rgba(229, 57, 53, 0.14))",
         "on-primary": "#ffffff",
         "on-primary-container": "#ffcdd2",
 
         // Secondary & Neutral Accents
-        "secondary": "#7c8497",
-        "secondary-container": "rgba(255, 255, 255, 0.06)",
+        "secondary": "#85858b",
+        "secondary-container": "rgba(237, 237, 237, 0.06)",
         "on-secondary": "#ffffff",
-        "on-secondary-container": "#e2e5ec",
+        "on-secondary-container": "#ededed",
 
-        // Outlines & Hairline Dividers
-        "outline": "var(--outline, rgba(255, 255, 255, 0.14))",
-        "outline-variant": "var(--outline-subtle, rgba(255, 255, 255, 0.08))",
+        // Hairline dividers
+        "outline": "var(--outline, rgba(237, 237, 237, 0.12))",
+        "outline-variant": "var(--outline-subtle, rgba(237, 237, 237, 0.08))",
 
-        // Status Colors
-        "error": "#ef4444",
-        "error-container": "rgba(239, 68, 68, 0.15)",
+        // Semantic Status Colors
+        "error": "#e5484d",
+        "error-container": "rgba(229, 72, 77, 0.14)",
         "on-error": "#ffffff",
         "on-error-container": "#fca5a5",
 
-        "success": "#22c55e",
-        "success-container": "rgba(34, 197, 94, 0.15)",
-        "on-success": "#ffffff",
+        "success": "#4cc38a",
+        "success-container": "rgba(76, 195, 138, 0.14)",
+        "on-success": "#0f0f10",
         "on-success-container": "#86efac",
 
-        "tertiary": "#6366f1",
-        "tertiary-container": "rgba(99, 102, 241, 0.15)",
-        "on-tertiary": "#ffffff",
-        "on-tertiary-container": "#c7d2fe",
+        "tertiary": "#a1a1a6",
+        "tertiary-container": "rgba(237, 237, 237, 0.08)",
+        "on-tertiary": "#ededed",
+        "on-tertiary-container": "#ededed",
       },
-      "borderRadius": {
-        "DEFAULT": "0.375rem",
-        "sm": "0.25rem",
+      borderRadius: {
+        "DEFAULT": "0.5rem",
+        "sm": "0.375rem",
         "md": "0.5rem",
         "lg": "0.75rem",
         "xl": "1rem",
         "2xl": "1.25rem",
-        "3xl": "1.75rem",
+        "3xl": "1.5rem",
         "full": "9999px"
       },
-      "spacing": {
+      spacing: {
         "gutter": "24px",
         "margin-lg": "64px",
         "margin-sm": "16px",
@@ -79,33 +79,35 @@ module.exports = {
         "container-max": "1440px",
         "unit": "4px",
       },
-      "fontFamily": {
-        "label-sm": ["var(--font-chivo)", "sans-serif"],
-        "headline-md": ["var(--font-oswald)", "sans-serif"],
-        "display-lg": ["var(--font-oswald)", "sans-serif"],
-        "body-lg": ["var(--font-chivo)", "sans-serif"],
-        "body-md": ["var(--font-chivo)", "sans-serif"],
-        "label-lg": ["var(--font-chivo)", "sans-serif"],
-        "headline-lg": ["var(--font-oswald)", "sans-serif"],
-        "title-md": ["var(--font-oswald)", "sans-serif"],
-        "title-sm": ["var(--font-oswald)", "sans-serif"],
-        "display-accent": ["var(--font-playfair-display)", "serif"]
+      fontFamily: {
+        "sans": ["var(--font-sans)", "system-ui", "sans-serif"],
+        "mono": ["var(--font-mono)", "ui-monospace", "monospace"],
+        "label-sm": ["var(--font-sans)", "system-ui", "sans-serif"],
+        "headline-md": ["var(--font-sans)", "system-ui", "sans-serif"],
+        "display-lg": ["var(--font-sans)", "system-ui", "sans-serif"],
+        "body-lg": ["var(--font-sans)", "system-ui", "sans-serif"],
+        "body-md": ["var(--font-sans)", "system-ui", "sans-serif"],
+        "label-lg": ["var(--font-sans)", "system-ui", "sans-serif"],
+        "headline-lg": ["var(--font-sans)", "system-ui", "sans-serif"],
+        "title-md": ["var(--font-sans)", "system-ui", "sans-serif"],
+        "title-sm": ["var(--font-sans)", "system-ui", "sans-serif"],
+        "display-accent": ["var(--font-sans)", "system-ui", "sans-serif"]
       },
-      "boxShadow": {
-        "2xs": "0 1px 2px rgba(0, 0, 0, 0.2)",
-        "soft": "0 2px 8px rgba(0, 0, 0, 0.25)",
-        "card": "var(--shadow-card, 0 4px 20px rgba(0, 0, 0, 0.45))",
-        "lift": "var(--shadow-lift, 0 8px 32px rgba(0, 0, 0, 0.55))",
-        "glow": "var(--shadow-glow, 0 0 24px -4px rgba(229, 57, 53, 0.35))",
-        "cinema": "var(--shadow-cinema, 0 12px 48px -8px rgba(0, 0, 0, 0.8))"
+      boxShadow: {
+        "2xs": "0 1px 2px rgba(0, 0, 0, 0.12)",
+        "soft": "0 1px 2px rgba(0, 0, 0, 0.08)",
+        "card": "var(--shadow-card, 0 1px 2px rgba(0, 0, 0, 0.2))",
+        "lift": "var(--shadow-lift, 0 8px 24px rgba(0, 0, 0, 0.24))",
+        "glow": "var(--shadow-card, 0 1px 2px rgba(0, 0, 0, 0.2))",
+        "cinema": "var(--shadow-cinema, 0 12px 32px rgba(0, 0, 0, 0.35))"
       },
-      "transitionTimingFunction": {
-        "expo": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "expo-in-out": "cubic-bezier(0.87, 0, 0.13, 1)"
+      transitionTimingFunction: {
+        "expo": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "expo-in-out": "cubic-bezier(0.22, 1, 0.36, 1)"
       },
-      "transitionDuration": {
-        "fast": "120ms",
-        "slow": "350ms"
+      transitionDuration: {
+        "fast": "150ms",
+        "slow": "320ms"
       },
     },
   },

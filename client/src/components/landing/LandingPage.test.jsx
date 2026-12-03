@@ -33,8 +33,8 @@ describe('LandingPage', () => {
   it('renders landing page main content and default layout', () => {
     render(<LandingPage {...defaultProps} />);
 
-    expect(screen.getAllByText('Being Us.').length).toBeGreaterThanOrEqual(1);
-    expect(screen.getByText(/Distance means nothing/i)).toBeInTheDocument();
+    expect(screen.getAllByText('Being Us').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText(/Watch YouTube in sync/i)).toBeInTheDocument();
     expect(screen.getByText('Start Watching Now')).toBeInTheDocument();
   });
 

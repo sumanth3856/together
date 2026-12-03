@@ -323,23 +323,23 @@ export default function Page() {
                   
                   {/* Segmented Workspace Tabs below player */}
                   <div className="mt-4 flex flex-col flex-1 min-h-0">
-                    <div className="flex items-center gap-2 border-b border-outline-variant/40 pb-3 mb-4 shrink-0">
-                      <div className="flex items-center p-1 bg-surface-container-lowest rounded-2xl border border-outline-variant/60">
+                    <div className="flex items-center gap-2 border-b border-outline-variant pb-3 mb-4 shrink-0">
+                      <div className="flex items-center p-1 bg-surface-container-lowest rounded-lg border border-outline-variant">
                         <button
                           onClick={() => setDesktopTab('search_queue')}
-                          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 ${desktopTab === 'search_queue' ? 'bg-surface-container-highest text-primary shadow-soft' : 'text-on-surface-variant hover:text-on-surface'}`}
+                          className={`px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors duration-150 flex items-center gap-2 ${desktopTab === 'search_queue' ? 'bg-surface-container-high text-on-background' : 'text-on-surface-muted hover:text-on-surface-variant'}`}
                         >
-                          <span className="material-symbols-outlined text-[18px]">video_library</span>
+                          <span className="material-symbols-outlined text-[16px]">video_library</span>
                           Search & Queue
                           {videoQueueLength > 0 && (
-                            <span className="bg-primary/20 text-primary px-1.5 py-0.2 rounded-full text-[10px] font-bold">{videoQueueLength}</span>
+                            <span className="font-mono text-xs tabular-nums text-primary">{videoQueueLength}</span>
                           )}
                         </button>
                         <button
                           onClick={() => setDesktopTab('room_members')}
-                          className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 flex items-center gap-2 ${desktopTab === 'room_members' ? 'bg-surface-container-highest text-primary shadow-soft' : 'text-on-surface-variant hover:text-on-surface'}`}
+                          className={`px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors duration-150 flex items-center gap-2 ${desktopTab === 'room_members' ? 'bg-surface-container-high text-on-background' : 'text-on-surface-muted hover:text-on-surface-variant'}`}
                         >
-                          <span className="material-symbols-outlined text-[18px]">group</span>
+                          <span className="material-symbols-outlined text-[16px]">group</span>
                           Room & Members ({members.length})
                         </button>
                       </div>

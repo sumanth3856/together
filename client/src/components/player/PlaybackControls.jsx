@@ -79,19 +79,19 @@ export const PlaybackControls = memo(function PlaybackControls({
   };
 
   return (
-    <div className="p-3.5 sm:p-4 bg-surface-container/90 backdrop-blur-md rounded-2xl border border-outline-variant/60 w-full flex flex-col gap-3 shadow-card">
+    <div className="p-4 bg-surface-container rounded-xl border border-outline-variant w-full flex flex-col gap-3">
       
-      {/* ── 1. Progress Scrubber Track + Timestamp Pill at End ── */}
-      <div className="flex items-center gap-3 sm:gap-4 w-full pt-0.5">
+      {/* ── 1. Progress Scrubber Track + Timestamp ── */}
+      <div className="flex items-center gap-3 sm:gap-4 w-full">
         {/* Scrubber Track */}
-        <div className="relative flex-1 h-2 hover:h-2.5 bg-surface-container-highest rounded-full cursor-pointer flex items-center group transition-all">
+        <div className="relative flex-1 h-1.5 bg-surface-container-highest rounded-full cursor-pointer flex items-center group">
           <div 
-            className="absolute top-0 left-0 h-full bg-gradient-to-r from-primary/80 to-primary rounded-full transition-all duration-75 ease-linear pointer-events-none" 
+            className="absolute top-0 left-0 h-full bg-primary rounded-full pointer-events-none" 
             style={{ width: `${Math.min(100, Math.max(0, progressPercent))}%` }} 
           />
-          {/* Custom Playhead Thumb */}
+          {/* Playhead Thumb */}
           <div 
-            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 bg-white rounded-full shadow-glow border border-primary/50 group-hover:scale-125 transition-transform duration-150 pointer-events-none" 
+            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3 h-3 bg-on-background rounded-full border border-primary group-hover:scale-110 transition-transform duration-150 pointer-events-none" 
             style={{ left: `${Math.min(100, Math.max(0, progressPercent))}%` }} 
           />
           <input
@@ -122,13 +122,13 @@ export const PlaybackControls = memo(function PlaybackControls({
           />
         </div>
 
-        {/* Timestamp Pill at the ending of progress track */}
-        <div className="flex items-center justify-center px-2.5 py-0.5 bg-surface-container-lowest/80 rounded-full border border-outline-variant/60 text-xs sm:text-sm font-medium shrink-0 select-none shadow-2xs">
-          <span className="text-on-surface font-semibold tabular-nums">
+        {/* Timestamp */}
+        <div className="flex items-center justify-center px-2 py-0.5 bg-surface-container-lowest rounded-md border border-outline-variant text-xs font-mono shrink-0 select-none">
+          <span className="text-on-surface font-medium tabular-nums">
             {formatTime(displayTime)}
           </span>
           <span className="mx-1 text-on-surface-muted">/</span>
-          <span className="text-on-surface-variant font-medium tabular-nums">
+          <span className="text-on-surface-muted tabular-nums">
             {formatTime(effectiveDuration)}
           </span>
         </div>
@@ -143,7 +143,7 @@ export const PlaybackControls = memo(function PlaybackControls({
           <button
             onClick={onManualPlayPause}
             disabled={locked}
-            className={`w-10 h-10 rounded-full flex items-center justify-center transition-all shadow-md active:scale-95 ${locked ? 'bg-surface-container-highest text-on-surface-muted cursor-not-allowed opacity-60' : 'bg-primary text-on-primary hover:bg-primary-hover hover:shadow-glow'}`}
+            className={`w-9 h-9 rounded-lg flex items-center justify-center transition-colors duration-150 active:scale-[0.98] ${locked ? 'bg-surface-container-highest text-on-surface-muted cursor-not-allowed opacity-60' : 'bg-primary text-on-primary hover:bg-primary-hover'}`}
             title={locked ? 'Controls locked by host' : (localPlaying ? 'Pause (Space)' : 'Play (Space)')}
             aria-label={localPlaying ? 'Pause' : 'Play'}
           >
